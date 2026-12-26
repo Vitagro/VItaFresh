@@ -5,7 +5,6 @@
   "installCommand": null,
   "outputDirectory": "site-vitrine",
   "rewrites": [
-    {"source":"/","has":[{"type":"header","key":"accept","value":"text/markdown(,.*)?"}],"destination":"/presentation.md"},
     { "source": "/api/:path*", "destination": "https://erp.vita-agro.com/api/:path*" }
   ],
   "headers": [
@@ -37,6 +36,7 @@
     }
   ],
   "redirects": [
+    {"source":"/","has":[{"type":"header","key":"accept","value":"text/markdown"}],"destination":"/presentation.md","permanent":false},
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ]
