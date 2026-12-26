@@ -2799,7 +2799,7 @@ body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animatio
 <!-- FOOTER -->
 <footer id="contact">
   <div class="container">
-    <details style="margin:0 0 1.5rem;line-height:1.6" lang="fr"><summary style="cursor:pointer;font-weight:600">Comment commander des fruits et légumes à Casa ?</summary><p>À Casablanca, au Maroc, on appelle souvent les légumes « khodra » (الخضرة). Choisissez chaque fruit, légume ou herbe fraîche dans le catalogue Vita Fresh, puis vérifiez les conditions de livraison de votre quartier avant de valider votre panier.</p></details>
+    <details style="margin:0 0 1.5rem;line-height:1.6" lang="fr"><summary style="cursor:pointer;font-weight:600">Comment commander des fruits et légumes à Casa ?</summary><p>À Casablanca, au Maroc, on appelle souvent les légumes « khodra » (الخضرة). Tapez « khodra », « legumes » ou « fruit » dans la recherche. Choisissez chaque fruit, légume ou herbe fraîche dans le catalogue Vita Fresh, puis vérifiez les conditions de livraison de votre quartier avant de valider votre panier.</p></details>
     <div class="footer-cols">
       <div>
         <div class="footer-brand">
@@ -4010,6 +4010,14 @@ function showSkeletons(n){
 //   "promo" → uniquement articles en promo
 //   sinon → filtre par catégorie famille (fruits/legumes/herbes/...)
 var onDemandMode = ""; // mémorise si on est en mode épluché/lavé
+function vitaShopMatches(p,query){
+  function fold(value){return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
+  var term=fold(query);
+  var category=fold(p.cat);
+  if(/^(legumes?|khodra|khoudra|khadra|الخضرة|خضرة|خضر)$/.test(term)) return /^legumes?$/.test(category);
+  if(/^fruits?$/.test(term)) return /^(fruits?|exotic)$/.test(category);
+  return [p.n,p.no,p.o,p.fr,p.ar,p.en,p.cat].some(function(value){return fold(value).includes(term);});
+}
 function renderProds(f){
   if(f!==undefined) currentFilter=f;
   var filter=currentFilter;
@@ -4049,7 +4057,7 @@ function renderProds(f){
   else list=PRODS.filter(function(p){return p.cat===filter;});
   // Search filter
   var searchEl=document.getElementById("prod-search"), q=(searchEl?searchEl.value:"").trim().toLowerCase();
-  if(q) list=list.filter(function(p){ return (p.n||"").toLowerCase().includes(q)||(p.no||"").includes(q)||(p.o||"").toLowerCase().includes(q); });
+  if(q) list=list.filter(function(p){return vitaShopMatches(p,q);});
   // Sort
   var sortEl=document.getElementById("prod-sort"), sort=sortEl?sortEl.value:"def";
   if(sort==="prix-asc") list.sort(function(a,b){return a.p-b.p;});
