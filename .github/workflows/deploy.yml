@@ -1,16 +1,8 @@
 name: Deploy Shop to Hostinger
 
-# Runs on every push to main that touches site-vitrine/ — that folder IS the
-# live Shop (a static, self-contained HTML site; see site-vitrine/README.md).
-# The Next.js app at the repo root is a future rewrite, not yet cut over.
-#
-# Ships the static files to Hostinger over SSH, swaps them into place
-# atomically, and rolls back automatically if the post-deploy health check
-# fails. No build step needed — it's plain HTML/CSS/JS.
+# Production is served by Vercel from site-vitrine on main.
+# Legacy Hostinger target is manual only. Verify the destination before running.
 on:
-  push:
-    branches: [main]
-    paths: ["site-vitrine/**"]
   workflow_dispatch: {}
 
 concurrency:
