@@ -2,6 +2,9 @@
 # vercel.json, plus caching rules.
 
 <IfModule mod_headers.c>
+  <Files "index.html">
+    Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+  </Files>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "DENY"
   Header set X-XSS-Protection "1; mode=block"

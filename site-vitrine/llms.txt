@@ -1,0 +1,12 @@
+# Vita Fresh Shop
+
+> Boutique en ligne de fruits, légumes et herbes fraîches à Casablanca, au Maroc. Elle s’adresse aux particuliers, aux cafés, aux hôtels, aux restaurants et aux commerçants.
+
+## Commander
+
+- [Catalogue et commandes Vita Fresh Shop](https://shop.vita-agro.com/) : consulter les produits et vérifier les conditions de livraison selon la zone. Les prix et disponibilités sont ceux affichés par la boutique au moment de la commande.
+
+## Informations professionnelles
+
+- [Vita Fresh](https://fresh.vita-agro.com/) : approvisionnement des professionnels en produits frais.
+- [Vita Agro Capital](https://vita-agro.com/) : présentation du groupe et de ses filiales.
