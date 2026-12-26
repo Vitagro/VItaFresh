@@ -878,6 +878,7 @@ html[dir="rtl"] .modal-close{right:auto;left:14px}
 <link rel="stylesheet" href="/shop-assistant.css">
 <script src="/shop-scenarios.js"></script>
 <link rel="alternate" href="https://shop.vita-agro.com/llms.txt" type="text/plain" title="Présentation de Vita Fresh Shop"/>
+<link rel="alternate" type="text/markdown" href="https://shop.vita-agro.com/presentation.md"/>
 </head>
 <body>
 
@@ -2009,10 +2010,10 @@ body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animatio
   <div class="container">
     <!-- Search + Sort bar -->
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
-      <div style="flex:1;min-width:200px;position:relative">
+      <form role="search" toolname="rechercher_produit_vita_fresh" tooldescription="Filtrer les produits du catalogue public Vita Fresh par nom ou catégorie, sans modifier le panier." onsubmit="event.preventDefault();renderProds()" style="flex:1;min-width:200px;position:relative">
         <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#aaa;font-size:15px">🔍</span>
-        <input id="prod-search" type="text" data-i18n-ph="search_ph" placeholder="Rechercher un produit..." oninput="renderProds()" style="width:100%;padding:10px 12px 10px 36px;border:1.5px solid #dde;border-radius:24px;font-size:14px;font-family:inherit;outline:none;background:#fff;box-sizing:border-box"/>
-      </div>
+        <input id="prod-search" name="produit" aria-label="Rechercher un produit" type="text" data-i18n-ph="search_ph" placeholder="Rechercher un produit..." oninput="renderProds()" style="width:100%;padding:10px 12px 10px 36px;border:1.5px solid #dde;border-radius:24px;font-size:14px;font-family:inherit;outline:none;background:#fff;box-sizing:border-box"/>
+      </form>
       <select id="prod-sort" onchange="renderProds()" style="padding:10px 14px;border:1.5px solid #dde;border-radius:24px;font-size:13px;font-family:inherit;background:#fff;cursor:pointer">
         <option value="def" data-i18n="sort_def">A→Z (par défaut)</option>
         <option value="prix-asc" data-i18n="sort_asc">Prix ↑ croissant</option>
@@ -2800,6 +2801,7 @@ body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animatio
 <footer id="contact">
   <div class="container">
     <details style="margin:0 0 1.5rem;line-height:1.6" lang="fr"><summary style="cursor:pointer;font-weight:600">Comment commander des fruits et légumes à Casa ?</summary><p>À Casablanca, au Maroc, on appelle souvent les légumes « khodra » (الخضرة). Tapez « khodra », « legumes » ou « fruit » dans la recherche. Choisissez chaque fruit, légume ou herbe fraîche dans le catalogue Vita Fresh, puis vérifiez les conditions de livraison de votre quartier avant de valider votre panier.</p></details>
+    <nav aria-label="Informations sur la boutique" style="display:flex;flex-wrap:wrap;gap:1.25rem;margin-bottom:1.5rem"><a style="color:inherit" href="/about.html">À propos</a><a style="color:inherit" href="/contact.html">Contact</a><a style="color:inherit" href="/terms.html">Conditions de vente</a><a style="color:inherit" href="/presentation.md">Version texte</a></nav>
     <div class="footer-cols">
       <div>
         <div class="footer-brand">
@@ -2853,7 +2855,7 @@ body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animatio
         <ul class="footer-links">
           <li><a href="#" onclick="openLegal('mentions')" data-i18n="ft_legal_1">Mentions légales</a></li>
           <li><a href="#" onclick="openLegal('confidentialite')" data-i18n="ft_legal_2">Politique de confidentialité</a></li>
-          <li><a href="#" onclick="openLegal('cgv')" data-i18n="ft_legal_3">CGV</a></li>
+          <li><a href="/terms.html" onclick="openLegal('cgv');return false" data-i18n="ft_legal_3">CGV</a></li>
         </ul>
       </div>
     </div>
