@@ -20,3 +20,5 @@ Pour une question sur une livraison, indiquez le quartier, le créneau et la ré
 - [Conditions générales de vente](https://shop.vita-agro.com/terms.html)
 
 Téléphone de la direction du groupe : [+212 647 33 34 56](tel:+212647333456)
+
+- [LinkedIn · Vita Fresh](https://www.linkedin.com/company/vita-fresh/)
