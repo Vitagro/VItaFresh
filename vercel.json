@@ -36,7 +36,7 @@
     }
   ],
   "redirects": [
-    {"source":"/","has":[{"type":"header","key":"accept","value":"text/markdown"}],"destination":"/presentation.md","permanent":false},
+    {"source":"/","has":[{"type":"header","key":"accept","value":"text/markdown(?:; *q=1(?:[.]0+)?)?(?:,.*)?"}],"destination":"/presentation.md","permanent":false},
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ]
