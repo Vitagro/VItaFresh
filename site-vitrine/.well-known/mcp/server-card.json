@@ -1,0 +1,23 @@
+{
+  "name": "vita-agro-shop",
+  "version": "1.0.0",
+  "description": "Consulter la présentation publique de Vita Fresh Shop et ses liens officiels.",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "vita-agro-shop",
+    "title": "Vita Fresh Shop",
+    "version": "1.0.0",
+    "websiteUrl": "https://shop.vita-agro.com/"
+  },
+  "capabilities": {
+    "resources": {},
+    "tools": {}
+  },
+  "endpoint": "https://vita-agro.com/public-info.php?site=shop",
+  "url": "https://vita-agro.com/public-info.php?site=shop",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://vita-agro.com/public-info.php?site=shop",
+    "url": "https://vita-agro.com/public-info.php?site=shop"
+  }
+}
