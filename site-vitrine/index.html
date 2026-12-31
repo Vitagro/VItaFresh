@@ -2007,7 +2007,7 @@ body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animatio
 </section>
 
 <!-- CATEGORIES & CATALOGUE -->
-<section class="cats-sec" id="catalogue">
+<section class="cats-sec" id="catalogue"><div lang="fr" dir="ltr" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;padding:18px;background:#f4f6eb;font-size:16px"><a style="color:#13513d;font-weight:700;text-decoration:underline" href="/fruits.html">Fruits frais</a><a style="color:#13513d;font-weight:700;text-decoration:underline" href="/legumes.html">Légumes frais</a><a style="color:#13513d;font-weight:700;text-decoration:underline" href="/herbes.html">Herbes aromatiques fraîches</a></div>
   <div class="container">
     <div class="slbl" style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--o1);font-weight:700;margin-bottom:8px" data-i18n="cat_tag">Notre catalogue</div>
     <div class="stit" style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;line-height:1.2;margin-bottom:10px" data-i18n="cat_title">Nos produits frais</div>
@@ -2041,7 +2041,7 @@ body.anim-paused *,body.anim-paused *::before,body.anim-paused *::after{animatio
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
       <form role="search" toolname="rechercher_produit_vita_fresh" tooldescription="Filtrer les produits du catalogue public Vita Fresh par nom ou catégorie, sans modifier le panier." onsubmit="event.preventDefault();renderProds()" style="flex:1;min-width:200px;position:relative">
         <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#aaa;font-size:15px">🔍</span>
-        <input id="prod-search" name="produit" aria-label="Rechercher un produit" type="text" data-i18n-ph="search_ph" placeholder="Rechercher un produit..." oninput="renderProds()" style="width:100%;padding:10px 12px 10px 36px;border:1.5px solid #dde;border-radius:24px;font-size:14px;font-family:inherit;outline:none;background:#fff;box-sizing:border-box"/>
+        <input id="prod-search" name="produit" aria-label="Rechercher un produit" type="text" data-i18n-ph="search_ph" placeholder="Rechercher un produit..." oninput="renderProds()" style="width:100%;padding:10px 12px 10px 36px;border:1.5px solid #dde;border-radius:24px;font-size:14px;font-family:inherit;outline:none;background:#fff;box-sizing:border-box"/><script>(()=>{const q=new URLSearchParams(location.search).get("rayon");if(["fruit","orange","pomme","banane","citron","legumes","tomate","carotte","courgette","concombre","herbes","menthe","coriandre","persil","basilic"].includes(q))document.getElementById("prod-search").value=q})()</script>
       </form>
       <select id="prod-sort" onchange="renderProds()" style="padding:10px 14px;border:1.5px solid #dde;border-radius:24px;font-size:13px;font-family:inherit;background:#fff;cursor:pointer">
         <option value="def" data-i18n="sort_def">A→Z (par défaut)</option>
