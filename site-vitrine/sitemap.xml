@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shop.vita-agro.com/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://shop.vita-agro.com/</loc></url>
   <url><loc>https://shop.vita-agro.com/about.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://shop.vita-agro.com/contact.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://shop.vita-agro.com/terms.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://shop.vita-agro.com/fruits.html</loc></url>
+  <url><loc>https://shop.vita-agro.com/legumes.html</loc></url>
+  <url><loc>https://shop.vita-agro.com/herbes.html</loc></url>
 </urlset>
