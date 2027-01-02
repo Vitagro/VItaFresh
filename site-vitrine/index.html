@@ -876,7 +876,7 @@ html[dir="rtl"] .modal-close{right:auto;left:14px}
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shop.vita-agro.com/#organization","name":"Vita Fresh Shop","brand":{"@type":"Brand","name":"Vita Fresh","sameAs":["https://www.linkedin.com/company/vita-fresh/"]},"telephone":"+212647333456","email":"vitafresh@vita-agro.com","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"url":"https://shop.vita-agro.com/","description":"Commandez fruits, légumes et herbes fraîches à Casablanca. Catalogue en ligne pour particuliers, restaurants, hôtels et commerçants. Livraison selon votre zone.","parentOrganization":{"@id":"https://vita-agro.com/#organization","name":"Vita Agro Capital"},"areaServed":{"@type":"City","name":"Casablanca"},"contactPoint":{"@type":"ContactPoint","contactType":"Service commercial Vita Fresh","telephone":"+212681736910","email":"vitafresh@vita-agro.com"}},{"@type":"WebSite","@id":"https://shop.vita-agro.com/#website","url":"https://shop.vita-agro.com/","name":"Vita Fresh Shop","inLanguage":"fr-MA","publisher":{"@id":"https://shop.vita-agro.com/#organization"}},{"@type":"WebPage","@id":"https://shop.vita-agro.com/#webpage","url":"https://shop.vita-agro.com/","name":"Vita Fresh Shop : fruits et légumes à Casablanca","description":"Commandez fruits, légumes et herbes fraîches à Casablanca. Catalogue en ligne pour particuliers, restaurants, hôtels et commerçants. Livraison selon votre zone.","inLanguage":"fr-MA","isPartOf":{"@id":"https://shop.vita-agro.com/#website"},"about":{"@id":"https://shop.vita-agro.com/#organization"}}]}</script>
 <link rel="stylesheet" href="/shop-assistant.css">
-<script src="/shop-scenarios.js"></script>
+<script src="/shop-scenarios.js?v=nour3"></script>
 <link rel="alternate" href="https://shop.vita-agro.com/llms.txt" type="text/plain" title="Présentation de Vita Fresh Shop"/>
 <link rel="alternate" type="text/markdown" href="https://shop.vita-agro.com/presentation.md"/>
 <style id="vac-modern">
@@ -6448,6 +6448,7 @@ function chatDoAction(action){
   var l=chatLang(), waBase="https://wa.me/"+CFG.wa+"?text=";
   var done=function(msg){ chatAddMsg("bot", msg); };
   var actions={
+    basket: function(){toggleChat();document.getElementById("commander")?.scrollIntoView({behavior:"smooth"})},
     waOrder:   function(){ window.open(waBase+encodeURIComponent("Bonjour ! Je souhaite passer une commande 🛒"),"_blank"); done("Je vous redirige vers WhatsApp 💬 Notre équipe vous prend en charge !"); },
     waTrack:   function(){ window.open(waBase+encodeURIComponent("Bonjour, je voudrais suivre ma commande 📦"),"_blank"); done("Redirection WhatsApp pour le suivi 📦"); },
     waSignup:  function(){ window.open(CONFIG.WHATSAPP_SIGNUP,"_blank"); done("Groupe WhatsApp Partenaires 🤝 Notre équipe vous contactera sous 24h !"); },
@@ -6637,20 +6638,56 @@ function chatBuildReply(userText){
 var shopAiBusy=false;
 function chatAskAI(userText){
   if(shopAiBusy)return;
-  var guide=ShopScenarios.route(userText);
-  if(guide){chatAddMsg("bot",guide.message);chatShowQuickReplies([{label:"Voir le catalogue",action:"catalogue"},{label:"Contacter l’équipe",action:"waDirect"}].concat(ShopScenarios.suggestions.map(function(q){return {label:q[0],question:q[1]};})));return;}
+  const say=(...items)=>ShopScenarios.say(userText,...items);
+  const more=ShopScenarios.suggestions.map(q=>({label:q[0],question:q[1]}));
+  const catalogue={label:say("Catalogue","Catalog","المنتجات"),action:"catalogue"};
+  const team={label:"WhatsApp",action:"waDirect"};
+  const tracking={label:say("Suivi WhatsApp","Track on WhatsApp","تتبع الطلبية"),action:"waTrack"};
+  const call={label:say("Appeler","Call us","اتصل بنا"),action:"callTeam"};
+  function buttons(intent){
+    const choices={
+      livraison:[{label:say("Frais","Delivery fees","ثمن التوصيل"),question:say("Frais de livraison","Delivery fee","ثمن التوصيل")},tracking,team],
+      suivi:[tracking,call],contact:[team,call],professionnel:[team,call,catalogue],
+      compte:[{label:say("Créer un compte","Sign up","تسجيل"),action:"signup"},team],
+      commande:[catalogue,{label:say("Mon panier","Basket","السلة"),action:"basket"}],
+      products:[catalogue,team],reclamation:[team,call],qualite:[team,call]
+    };
+    chatShowQuickReplies((choices[intent]||[catalogue,team]).concat(more.slice(0,6)));
+  }
+  const guide=ShopScenarios.route(userText);
+  if(guide){chatAddMsg("bot",guide.message);buttons(guide.intent);return}
   shopAiBusy=true;
-  var send=document.querySelector(".chat-send-btn");send.disabled=true;
-  document.getElementById("chat-status-txt").textContent="Recherche dans le catalogue…";
+  const send=document.querySelector(".chat-send-btn"),status=document.getElementById("chat-status-txt");
+  send.disabled=true;status.textContent=say("Recherche dans le catalogue…","Checking catalog…","كنقلب فالمنتجات…");
   chatShowTyping();
-  fetch("/api/ext/shop-assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:userText.slice(0,1000)}),signal:AbortSignal.timeout(35000)})
-  .then(async function(r){var d=await r.json();if(!r.ok)throw Error(d.error||"Assistant indisponible");return d;})
-  .then(function(d){
-    var lines=d.products.map(function(p){return p.nom+" — "+(p.prix==null?"Prix à confirmer":p.prix+" DH / "+p.unite)+" — "+(p.available?"Disponible au catalogue":"Disponibilité à confirmer");});
-    chatAddMsg("bot",d.intent!=="products"?"Pour la livraison ou le suivi, contactez notre équipe. Aucun délai n’est confirmé par l’assistant.":lines.length?"Voici une sélection du catalogue :\n\n"+lines.join("\n\n")+"\n\nVérifiez les quantités et le prix final dans le catalogue avant de commander.":"Aucun produit correspondant trouvé. Essayez un nom de produit ou consultez le catalogue.");
-  }).catch(function(e){chatAddMsg("bot",e.message||"Assistant indisponible. Consultez le catalogue.");})
-  .finally(function(){shopAiBusy=false;send.disabled=false;document.getElementById("chat-status-txt").textContent="Catalogue en direct · Conseils & assistance";chatRemoveTyping();chatShowQuickReplies([{label:"Catalogue",action:"catalogue"},{label:"Contacter l’équipe",action:"waDirect"}]);});
+  async function search(){
+    try{
+      const r=await fetch('/api/ext/catalogue',{cache:'no-store',signal:AbortSignal.timeout(6500)});
+      if(r.ok&&['supabase','supabase-view'].includes(r.headers.get('X-Source'))){
+        const items=await r.json();
+        const matches=ShopScenarios.match(userText,items.map(mapERPArticle));
+        if(matches.length)return {intent:'products',products:matches};
+      }
+    }catch{}
+    const r=await fetch("/api/ext/shop-assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:userText.slice(0,1000)}),signal:AbortSignal.timeout(28000)});
+    if(!r.ok)throw Error();
+    return r.json();
+  }
+  search().then(d=>{
+    if(d.intent==="delivery"){
+      chatAddMsg("bot",say("Souhaitez-vous connaître les frais de livraison, vérifier votre quartier ou suivre une commande déjà passée ?","Do you need delivery fees, coverage or order tracking?","بغيتي تعرف ثمن التوصيل ولا تتبع الطلبية؟"));buttons("livraison");return;
+    }
+    if(d.intent!=="products"){
+      chatAddMsg("bot",say("Je n’ai pas identifié votre demande. Cherchez-vous le prix d’un produit, une aide pour commander ou un devis professionnel ? Donnez-moi un exemple.","Are you looking for a product price, ordering help or a business quote?","كتقلب على ثمن منتوج، طريقة الطلب ولا عرض ثمن؟"));buttons("help");return;
+    }
+    const lines=d.products.map(p=>p.nom+" — "+(p.prix==null?say("Prix à confirmer","Check price","الثمن خاصو التأكيد"):p.prix+" DH / "+p.unite)+(p.available?"":say(" · disponibilité à confirmer"," · check availability"," · خاص التأكيد")));
+    chatAddMsg("bot",lines.length?say("Prix du catalogue","Catalog prices","أثمنة المنتجات")+"\n\n"+lines.join("\n\n")+"\n\n"+say("Vérifiez le conditionnement et le total dans votre panier.","Check packaging and totals in your basket.","راجع الكمية والثمن فالسلة."):say("Je n’ai pas trouvé ce produit. Essayez le nom du fruit ou du légume sans préciser le poids.","No match. Try the product name without the weight.","ما لقيتش المنتوج. جرب الاسم بلا الوزن."));
+    buttons("products");
+  }).catch(()=>{
+    chatAddMsg("bot",say("Je ne peux pas vérifier cette recherche pour le moment. Ouvrez le catalogue ou précisez un produit, par exemple « tomates ».","I can’t verify this search right now. Open the catalog or enter a product name.","ما قدرتش نأكد دابا. جرب اسم المنتوج أو حل الكتالوج."));buttons("products");
+  }).finally(()=>{shopAiBusy=false;send.disabled=false;status.textContent=say("Catalogue et assistance","Catalog and support","المنتجات والمساعدة");chatRemoveTyping()});
 }
+
 function chatSend(){
   var input=document.getElementById("chat-input"), text=input.value.trim();
   if(!text||shopAiBusy) return; input.value="";

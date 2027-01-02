@@ -16,3 +16,11 @@ test('all deployed inline scripts parse',()=>{
  assert.ok(html.includes('/shop-scenarios.js'));
  assert.ok(!html.includes('IA Claude'));
 });
+test('Nour distinguishes generic help, service, greeting and prices',()=>{
+ const q=['Bonjour','aide','prix','comment commander','frais de livraison','suivre ma commande','whatsapp']
+ assert.deepEqual(q.map(x=>ShopScenarios.route(x).intent),['hello','help','price','commande','livraison','suivi','contact'])
+ assert.equal(new Set(q.map(x=>ShopScenarios.route(x).message)).size,q.length)
+ const fruit=[{n:'Tomate',no:'ماطيشة',p:8,u:'kg',dispo:true},{n:'Pomme',p:12,u:'kg',dispo:true}]
+ for(const x of ['prix des tomates','Bghit maticha','ماطيشة','tomatoes'])assert.equal(ShopScenarios.match(x,fruit)[0].prix,8)
+ assert.equal(ShopScenarios.match('pomme de terre',fruit).length,0)
+})
